@@ -16,9 +16,16 @@ jobs:
         with:
           node-version: 22
 
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12' # Installs Python required by the provision script
+
+      - name: Install Minisign
+        run: choco install minisign -y # Installs Minisign via Chocolatey for terminal provisioning
+
       - name: Install pnpm
         uses: pnpm/action-setup@v4
-        # Fixed: Removed the "version" line so it automatically uses the version from package.json
 
       - name: Install Rust stable
         uses: dtolnay/rust-toolchain@stable
@@ -30,6 +37,9 @@ jobs:
 
       - name: Install frontend dependencies
         run: pnpm install
+
+      - name: Provision Native VT Dependencies
+        run: python scripts/provision-native-vt.py # Fixed: Pre-downloads the Ghostty VT library before compiling Rust
 
       - name: Build the Tauri app
         uses: tauri-apps/tauri-action@v0
