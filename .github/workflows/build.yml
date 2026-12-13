@@ -14,12 +14,11 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: 22 # Fixed: Upgraded to Node 22 to satisfy engine requirements
+          node-version: 22
 
       - name: Install pnpm
-        uses: pnpm/action-setup@v4 # Fixed: Upgraded to v4 to support pnpm v9+
-        with:
-          version: 9 # Fixed: Upgraded to pnpm 9 to support "catalog:" dependency management
+        uses: pnpm/action-setup@v4
+        # Fixed: Removed the "version" line so it automatically uses the version from package.json
 
       - name: Install Rust stable
         uses: dtolnay/rust-toolchain@stable
